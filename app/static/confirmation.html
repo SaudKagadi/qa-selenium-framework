@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="icon" href="data:,"><link rel="stylesheet" href="/static/style.css"><title>Order - QA Shop</title></head>
+<body>
+<header class="bar"><nav>
+  <span class="brand">QA Shop</span>
+  <a href="/shop">Shop</a>
+  <a href="/cart">Cart<span id="cart-count" class="cart-badge" data-testid="cart-count">0</span></a>
+  <a href="/orders">My orders</a>
+  <span id="who" class="who" data-testid="who"></span>
+  <button id="logout" class="secondary" type="button">Log out</button>
+</nav></header>
+<main>
+<h1 id="heading" data-testid="confirmation-heading">Order</h1>
+<p id="confirmation-message" class="message" role="status" data-testid="confirmation-message"></p>
+<section id="order-details" hidden>
+  <p>Order number: <strong id="order-number" data-testid="confirmation-order-number"></strong></p>
+  <p>Ship to: <span id="ship-to" data-testid="ship-to"></span></p>
+  <table data-testid="confirmation-items">
+    <caption class="hint">Items in this order</caption>
+    <thead><tr><th>Product</th><th>Quantity</th><th>Unit price</th></tr></thead>
+    <tbody id="items-body"></tbody>
+  </table>
+  <dl class="summary">
+    <dt>Subtotal</dt><dd id="subtotal" data-testid="confirmation-subtotal"></dd>
+    <dt>Discount</dt><dd id="discount" data-testid="confirmation-discount"></dd>
+    <dt>Shipping</dt><dd id="shipping" data-testid="confirmation-shipping"></dd>
+    <dt class="grand">Total</dt><dd id="total" class="grand" data-testid="confirmation-total"></dd>
+  </dl>
+</section>
+</main>
+<script src="/static/common.js"></script>
+<script src="/static/confirmation.js"></script>
+</body></html>

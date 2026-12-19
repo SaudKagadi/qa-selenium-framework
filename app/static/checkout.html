@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="icon" href="data:,"><link rel="stylesheet" href="/static/style.css"><title>Checkout - QA Shop</title></head>
+<body>
+<header class="bar"><nav>
+  <span class="brand">QA Shop</span>
+  <a href="/shop">Shop</a>
+  <a href="/cart">Cart<span id="cart-count" class="cart-badge" data-testid="cart-count">0</span></a>
+  <a href="/orders">My orders</a>
+  <span id="who" class="who" data-testid="who"></span>
+  <button id="logout" class="secondary" type="button">Log out</button>
+</nav></header>
+<main>
+<h1>Checkout</h1>
+<p id="empty-cart" data-testid="empty-cart" hidden>Your cart is empty. <a href="/shop">Continue shopping</a></p>
+<section id="checkout-content" hidden>
+  <p class="hint">Order total: <strong id="order-total" data-testid="order-total"></strong></p>
+  <form id="checkout-form" class="stack" novalidate>
+    <label for="full-name">Full name<input id="full-name" type="text" autocomplete="name"></label>
+    <label for="address">Address<input id="address" type="text" autocomplete="street-address"></label>
+    <label for="postcode">Postcode (6 digits)<input id="postcode" type="text" inputmode="numeric" autocomplete="postal-code"></label>
+    <label for="card">Card number (16 digits)<input id="card" type="text" inputmode="numeric" autocomplete="cc-number"></label>
+    <label class="check" for="terms"><input id="terms" type="checkbox"> I accept the <a id="terms-link" href="/terms" target="_blank" rel="noopener">terms and conditions</a></label>
+    <button id="place-order" type="submit">Place order</button>
+    <p id="checkout-message" class="message" role="alert" data-testid="checkout-message"></p>
+  </form>
+</section>
+</main>
+<script src="/static/common.js"></script>
+<script src="/static/checkout.js"></script>
+</body></html>

@@ -1,0 +1,27 @@
+# One row = one attempt to pay. The cart already holds 2 items. expect: success = order placed, error = stays on the page.
+id,full_name,address,postcode,card,expect,message
+valid_order,Asha Rao,"12 Marine Drive, Mumbai",400020,4111 1111 1111 1111,success,
+card_without_spaces,Asha Rao,"12 Marine Drive, Mumbai",400020,4111111111111111,success,
+name_2_chars_ok,Al,"12 Marine Drive, Mumbai",400020,4111 1111 1111 1111,success,
+name_60_chars_ok,{n:60},"12 Marine Drive, Mumbai",400020,4111 1111 1111 1111,success,
+name_1_char,A,"12 Marine Drive, Mumbai",400020,4111 1111 1111 1111,error,Full name must be 2-60 characters
+name_61_chars,{n:61},"12 Marine Drive, Mumbai",400020,4111 1111 1111 1111,error,Full name must be 2-60 characters
+name_empty,,"12 Marine Drive, Mumbai",400020,4111 1111 1111 1111,error,Full name must be 2-60 characters
+name_only_spaces,"   ","12 Marine Drive, Mumbai",400020,4111 1111 1111 1111,error,Full name must be 2-60 characters
+address_5_chars_ok,Asha Rao,12 MG,400020,4111 1111 1111 1111,success,
+address_4_chars,Asha Rao,12 M,400020,4111 1111 1111 1111,error,Address must be 5-120 characters
+address_120_chars_ok,Asha Rao,{a:120},400020,4111 1111 1111 1111,success,
+address_121_chars,Asha Rao,{a:121},400020,4111 1111 1111 1111,error,Address must be 5-120 characters
+postcode_lowest_ok,Asha Rao,"12 Marine Drive, Mumbai",100000,4111 1111 1111 1111,success,
+postcode_5_digits,Asha Rao,"12 Marine Drive, Mumbai",40002,4111 1111 1111 1111,error,Postcode must be 6 digits and not start with 0
+postcode_7_digits,Asha Rao,"12 Marine Drive, Mumbai",4000201,4111 1111 1111 1111,error,Postcode must be 6 digits and not start with 0
+postcode_starts_with_0,Asha Rao,"12 Marine Drive, Mumbai",040020,4111 1111 1111 1111,error,Postcode must be 6 digits and not start with 0
+postcode_has_letters,Asha Rao,"12 Marine Drive, Mumbai",4000AB,4111 1111 1111 1111,error,Postcode must be 6 digits and not start with 0
+postcode_has_space,Asha Rao,"12 Marine Drive, Mumbai",400 020,4111 1111 1111 1111,error,Postcode must be 6 digits and not start with 0
+postcode_empty,Asha Rao,"12 Marine Drive, Mumbai",,4111 1111 1111 1111,error,Postcode must be 6 digits and not start with 0
+card_15_digits,Asha Rao,"12 Marine Drive, Mumbai",400020,411111111111111,error,Card number must be 16 digits
+card_17_digits,Asha Rao,"12 Marine Drive, Mumbai",400020,41111111111111111,error,Card number must be 16 digits
+card_has_letter,Asha Rao,"12 Marine Drive, Mumbai",400020,4111 1111 1111 111A,error,Card number must be 16 digits
+card_empty,Asha Rao,"12 Marine Drive, Mumbai",400020,,error,Card number must be 16 digits
+card_declined,Asha Rao,"12 Marine Drive, Mumbai",400020,4111 1111 1111 0000,error,Payment declined
+card_with_arabic_digits,Asha Rao,"12 Marine Drive, Mumbai",400020,٤111 1111 1111 1111,error,Card number must be 16 digits

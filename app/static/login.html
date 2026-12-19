@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="icon" href="data:,"><link rel="stylesheet" href="/static/style.css"><title>Log in - QA Shop</title></head>
+<body><main>
+<h1>Log in</h1>
+<form id="login-form" class="stack" novalidate>
+  <label for="username">Username<input id="username" name="username" type="text" autocomplete="username"></label>
+  <label for="password">Password<input id="password" name="password" type="password" autocomplete="current-password"></label>
+  <button id="login-button" type="submit">Log in</button>
+  <p id="login-message" class="message" role="alert" data-testid="login-message"></p>
+</form>
+<p><a href="/register">Create an account</a></p>
+</main>
+<script src="/static/common.js"></script>
+<script src="/static/login.js"></script>
+</body></html>

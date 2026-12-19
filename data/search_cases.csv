@@ -1,0 +1,13 @@
+# One row = one search on the shop page. expected = product names separated by |, empty = no results.
+id,query,expected,note
+whole_word,notebook,Spiral Notebook,
+capital_letters,NOTEBOOK,Spiral Notebook,search ignores case
+spaces_around,"  notebook  ",Spiral Notebook,spaces are trimmed
+part_of_a_word,pen,Gel Pen Pack,
+two_matches,book,Spiral Notebook|SQL Cookbook,
+second_word,lamp,Desk Lamp,
+no_match,zzzz,,
+percent_sign,%,,a % is searched for literally
+underscore,_,,an underscore is searched for literally
+apostrophe,o'brien,,no crash on a quote mark
+html_tag,<script>alert(1)</script>,,

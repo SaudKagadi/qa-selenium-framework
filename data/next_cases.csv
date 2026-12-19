@@ -1,0 +1,12 @@
+# After logging in, the page may send the person back to where they were going (?next=...).
+# Only paths on this site are allowed; anything else must land on /shop.
+id,next,expected_path,note
+cart_page,/cart,/cart,
+orders_page,/orders,/orders,
+with_query_string,/confirmation?order=999999,/confirmation,query string is kept
+protocol_relative_url,//evil.example/phish,/shop,would leave the site
+absolute_url,https://evil.example/phish,/shop,would leave the site
+backslash_trick,/\evil.example,/shop,some browsers read the backslash as a slash
+no_leading_slash,cart,/shop,
+empty_value,,/shop,
+javascript_url,javascript:alert(1),/shop,not a path on this site

@@ -1,0 +1,19 @@
+# One row = one login attempt on the login page.
+# {user} {USER} {user_padded} {password} {PASSWORD_UPPER} are filled in by the test with a brand-new account.
+# {a:300} means the letter a repeated 300 times.
+id,username,password,expect,message,note
+valid_login,{user},{password},success,,normal login
+username_in_capitals,{USER},{password},success,,user names are not case sensitive
+username_with_spaces_around,{user_padded},{password},success,,spaces around the name are trimmed
+wrong_password,{user},WrongPass1!,error,Invalid username or password,
+password_wrong_case,{user},{PASSWORD_UPPER},error,Invalid username or password,passwords ARE case sensitive
+unknown_user,nobody_here_1,{password},error,Invalid username or password,same text as a wrong password (a locked account does say it is locked, see TEST_PLAN)
+empty_username,,{password},error,Username is required,
+empty_password,{user},,error,Password is required,
+both_empty,,,error,Username is required,
+password_only_spaces,{user},"   ",error,Invalid username or password,spaces are a real password character
+sql_injection_in_username,' OR '1'='1,{password},error,Invalid username or password,
+sql_injection_in_password,{user},' OR '1'='1,error,Invalid username or password,
+very_long_username,{a:300},{password},error,Invalid username or password,no crash on long input
+non_latin_username,ऋषि_कुमार,{password},error,Invalid username or password,unicode input
+script_tag_in_username,<script>alert(1)</script>,{password},error,Invalid username or password,

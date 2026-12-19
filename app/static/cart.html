@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="icon" href="data:,"><link rel="stylesheet" href="/static/style.css"><title>Cart - QA Shop</title></head>
+<body>
+<header class="bar"><nav>
+  <span class="brand">QA Shop</span>
+  <a href="/shop">Shop</a>
+  <a href="/cart">Cart<span id="cart-count" class="cart-badge" data-testid="cart-count">0</span></a>
+  <a href="/orders">My orders</a>
+  <span id="who" class="who" data-testid="who"></span>
+  <button id="logout" class="secondary" type="button">Log out</button>
+</nav></header>
+<main>
+<h1>Your cart</h1>
+<p id="cart-message" class="message" role="status" data-testid="cart-message"></p>
+<p id="empty-cart" data-testid="empty-cart" hidden>Your cart is empty. <a href="/shop">Continue shopping</a></p>
+<section id="cart-content" hidden>
+  <table id="cart-table" data-testid="cart-table">
+    <caption class="hint">Items in your cart</caption>
+    <thead><tr><th>Product</th><th>Unit price</th><th>Quantity</th><th>Line total</th><th>Actions</th></tr></thead>
+    <tbody id="cart-body"></tbody>
+  </table>
+
+  <h2>Discount code</h2>
+  <form id="code-form" class="toolbar" novalidate>
+    <label for="code">Discount code<input id="code" type="text" maxlength="30"></label>
+    <button id="apply-code" type="submit">Apply</button>
+    <button id="remove-code" class="secondary" type="button" hidden>Remove code</button>
+  </form>
+  <p id="code-message" class="message" role="status" data-testid="code-message"></p>
+
+  <dl class="summary">
+    <dt>Subtotal</dt><dd id="subtotal" data-testid="subtotal"></dd>
+    <dt>Discount</dt><dd id="discount" data-testid="discount"></dd>
+    <dt>Shipping</dt><dd id="shipping" data-testid="shipping"></dd>
+    <dt class="grand">Total</dt><dd id="total" class="grand" data-testid="total"></dd>
+  </dl>
+  <a id="to-checkout" class="button" href="/checkout">Proceed to checkout</a>
+</section>
+</main>
+<script src="/static/common.js"></script>
+<script src="/static/cart.js"></script>
+</body></html>

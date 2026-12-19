@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="icon" href="data:,"><link rel="stylesheet" href="/static/style.css"><title>Shop - QA Shop</title></head>
+<body>
+<header class="bar"><nav>
+  <span class="brand">QA Shop</span>
+  <a href="/shop">Shop</a>
+  <a href="/cart">Cart<span id="cart-count" class="cart-badge" data-testid="cart-count">0</span></a>
+  <a href="/orders">My orders</a>
+  <span id="who" class="who" data-testid="who"></span>
+  <button id="logout" class="secondary" type="button">Log out</button>
+</nav></header>
+<main>
+<h1>Shop</h1>
+<form id="search-form" class="toolbar" novalidate>
+  <label for="search">Search products<input id="search" type="search" maxlength="60"></label>
+  <button id="search-button" type="submit">Search</button>
+  <label for="sort">Sort by
+    <select id="sort">
+      <option value="name">Name</option>
+      <option value="price_asc">Price: low to high</option>
+      <option value="price_desc">Price: high to low</option>
+    </select>
+  </label>
+</form>
+<p id="result-count" class="hint" data-testid="result-count"></p>
+<p id="shop-message" class="message" role="status" data-testid="shop-message"></p>
+<p id="no-results" data-testid="no-results" hidden></p>
+<ul id="product-list" class="grid"></ul>
+</main>
+<script src="/static/common.js"></script>
+<script src="/static/shop.js"></script>
+</body></html>

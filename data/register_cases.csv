@@ -1,0 +1,22 @@
+# One row = one attempt to create an account.
+# {unique:N} = a new random name of exactly N letters and digits. {a:N} = letter a repeated N times.
+# {empty} in the confirm column means "type nothing"; a blank confirm means "same as the password".
+id,username,password,confirm,expect,message
+username_3_chars_ok,{unique:3},Passw0rd!,,success,
+username_20_chars_ok,{unique:20},Passw0rd!,,success,
+username_with_capitals_ok,Mixed_{unique:6},Passw0rd!,,success,
+username_2_chars,{unique:2},Passw0rd!,,error,"Username must be 3-20 letters, digits or underscores"
+username_21_chars,{unique:21},Passw0rd!,,error,"Username must be 3-20 letters, digits or underscores"
+username_with_space,ab cd,Passw0rd!,,error,"Username must be 3-20 letters, digits or underscores"
+username_with_symbol,ab@cd,Passw0rd!,,error,"Username must be 3-20 letters, digits or underscores"
+username_empty,,Passw0rd!,,error,"Username must be 3-20 letters, digits or underscores"
+password_7_chars,{unique:8},Passw0r,,error,Password must be 8-64 characters with at least one letter and one digit
+password_8_chars_ok,{unique:8},Passw0rd,,success,
+password_without_digit,{unique:8},Password!,,error,Password must be 8-64 characters with at least one letter and one digit
+password_without_letter,{unique:8},12345678,,error,Password must be 8-64 characters with at least one letter and one digit
+password_64_chars_ok,{unique:8},{a:63}1,,success,
+password_65_chars,{unique:8},{a:64}1,,error,Password must be 8-64 characters with at least one letter and one digit
+password_empty,{unique:8},,,error,Password must be 8-64 characters with at least one letter and one digit
+confirm_does_not_match,{unique:8},Passw0rd!,Different1!,error,Passwords do not match
+confirm_empty,{unique:8},Passw0rd!,{empty},error,Passwords do not match
+password_with_only_an_arabic_digit,{unique:8},Password٣,,error,"Password must be 8-64 characters with at least one letter and one digit"

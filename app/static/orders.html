@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="icon" href="data:,"><link rel="stylesheet" href="/static/style.css"><title>My orders - QA Shop</title></head>
+<body>
+<header class="bar"><nav>
+  <span class="brand">QA Shop</span>
+  <a href="/shop">Shop</a>
+  <a href="/cart">Cart<span id="cart-count" class="cart-badge" data-testid="cart-count">0</span></a>
+  <a href="/orders">My orders</a>
+  <span id="who" class="who" data-testid="who"></span>
+  <button id="logout" class="secondary" type="button">Log out</button>
+</nav></header>
+<main>
+<h1>My orders</h1>
+<p id="no-orders" data-testid="no-orders" hidden>You have no orders yet. <a href="/shop">Start shopping</a></p>
+<table id="orders-table" data-testid="orders-table" hidden>
+  <caption class="hint">Your orders, newest first</caption>
+  <thead><tr><th>Order</th><th>Items</th><th>Total</th><th></th></tr></thead>
+  <tbody id="orders-body"></tbody>
+</table>
+</main>
+<script src="/static/common.js"></script>
+<script src="/static/orders.js"></script>
+</body></html>
